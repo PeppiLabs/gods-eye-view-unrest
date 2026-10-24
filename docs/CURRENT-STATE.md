@@ -6101,3 +6101,21 @@ when their footprints touch or contain one another, never across a seam toleranc
 - `scripts/qa-form-fields.mjs` exercises native selections, number validity,
   calibration commit/cancel and stale-camera/disposal guards against an installed
   controller with fixture ports, plus default/Cyber and narrow translated layouts.
+
+### Global Unrest layer and daily multi-agent verification
+
+- `src/standalone/conflictConsole.js` mounts the **Global Unrest** 3D globe layer
+  (`CustomDataSource('global-unrest')`), a `DATA LAYERS` sidebar toggle row, and a
+  4-tab console drawer (`Heatmap Studio`, `Daily Dossiers`, `Review Board`, and
+  `Data Feed & API`).
+- Hotspots render as ground-clamped (`HeightReference.CLAMP_TO_GROUND`,
+  `ClassificationType.BOTH`) procedural radial Gaussian heatmap lobes that
+  continuously resize with camera altitude (`viewer.camera.changed`, `moveEnd`, and
+  `preRender`), paired with duration contour rings (`flash`, `acute`, `protracted`,
+  `entrenched`) and horizon-occluded telemetry labels.
+- `server/conflicts/` tracks all 260 countries and territories from the bundled
+  Natural Earth catalog in `.gev-cache/conflicts/global_conflicts.db`, exposing
+  read-only REST, Simplestyle GeoJSON, and KML 2.2 endpoints under `/api/conflicts/*`
+  plus a static daily batch exporter (`npm run conflicts:export`) for zero-setup
+  sharing. Write routes (`/api/conflicts/agents/run`, `/api/conflicts/batch/export`)
+  require local loopback access or `CONFLICT_ADMIN_API_KEY`.

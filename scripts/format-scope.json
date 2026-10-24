@@ -1086,5 +1086,8 @@
   "src/ui/statusBadge.test.mjs",
   "src/ui/cctvBadges.test.mjs",
   "scripts/qa-status-badges.mjs",
-  "src/dockerTrustedPeers.test.mjs"
+  "src/dockerTrustedPeers.test.mjs",
+  "server/conflicts/conflicts.test.mjs",
+  "scripts/run-daily-conflict-agents.mjs",
+  "scripts/export-daily-conflict-batch.mjs"
 ]

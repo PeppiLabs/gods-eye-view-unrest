@@ -436,6 +436,25 @@ The fixed nowCOAST imagery and NHC advisory implementations are original maintai
 work; this acknowledgement does not represent merging those four PRs or equate
 NOAA density imagery with the raw GLM product.
 
+### Global Unrest: daily conflict, protest, and crisis feeds
+
+- **Sources:** [GDELT Project 2.0 Global Knowledge Graph](https://www.gdeltproject.org/),
+  [UN OCHA ReliefWeb](https://reliefweb.int/), and public Google News RSS syndication
+  (fetched on demand during daily country scans in `server/conflicts/pipeline.js`),
+  alongside bundled Natural Earth 1:50m country boundary geometry (`src/data/local_data/natural_earth/countries.json`,
+  Public Domain).
+- **Rights/credit:** GDELT Project data is open for public research with attribution;
+  ReliefWeb humanitarian situation reports are cited via direct public URLs per UN OCHA
+  open-data terms; news citations store only headline titles, source names, and links
+  to original publishers without redistributing article bodies.
+- **Delivery:** Local SQLite store (`.gev-cache/conflicts/global_conflicts.db`) served
+  at `/api/conflicts/*`, automatic remote daily batch sync from the Peppi Labs feed
+  ([`PeppiLabs/global-conflict-feed`](https://github.com/PeppiLabs/global-conflict-feed) at
+  `https://peppilabs.github.io/global-conflict-feed/latest/bundle.json`), and optional
+  static daily batch export (`npm run conflicts:export` to ignored `public/conflict-feed/`).
+  Write/agent execution endpoints (`/api/conflicts/agents/run`, `/api/conflicts/batch/export`)
+  are restricted to local loopback or `CONFLICT_ADMIN_API_KEY`.
+
 ---
 
 ## In-app attribution
