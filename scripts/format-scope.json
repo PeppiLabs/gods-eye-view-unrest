@@ -1087,6 +1087,8 @@
   "src/ui/cctvBadges.test.mjs",
   "scripts/qa-status-badges.mjs",
   "src/dockerTrustedPeers.test.mjs",
+  "src/cameraGlobeRotation.test.mjs",
+  "src/voice/globeResetConfirmation.test.mjs",
   "server/conflicts/conflicts.test.mjs",
   "scripts/run-daily-conflict-agents.mjs",
   "scripts/export-daily-conflict-batch.mjs"
