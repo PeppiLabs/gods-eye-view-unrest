@@ -27,6 +27,25 @@ test('Global Unrest tracks all 260 Natural Earth countries and territories', () 
     countries.length >= 260,
     `Expected at least 260 tracked countries, got ${countries.length}`,
   );
+  const uniqueIsos = new Set(countries.map((c) => c.country_iso.toUpperCase()));
+  assert.equal(
+    uniqueIsos.size,
+    countries.length,
+    `Expected one latest entry per country_iso, got ${countries.length} rows for ${uniqueIsos.size} unique countries`,
+  );
+  for (const iso of ['UKR', 'ISR', 'USA']) {
+    const listed = countries.find((c) => c.country_iso === iso);
+    const dossier = getCountryDossier(iso);
+    assert.ok(
+      listed && dossier,
+      `Expected ${iso} in tracked countries and dossier`,
+    );
+    assert.equal(
+      listed.update_date,
+      dossier.update_date,
+      `Expected listTrackedCountries() to return latest update_date for ${iso}`,
+    );
+  }
   const usa = countries.find((c) => c.country_iso === 'USA');
   assert.ok(usa, 'USA must be present in tracked countries');
   assert.ok(usa.active_conflict_count > 0, 'USA must have active unrest zones');

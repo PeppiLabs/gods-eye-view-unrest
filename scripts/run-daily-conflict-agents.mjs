@@ -33,9 +33,14 @@ async function main() {
   }
   console.log('--------------------------------------------------------------');
 
+  const today = new Date().toISOString().slice(0, 10);
+  const tracked = listTrackedCountries();
+  const staleSorted = tracked
+    .filter((c) => c.update_date < today)
+    .sort((a, b) => a.update_date.localeCompare(b.update_date));
   const countriesToRun = targetIso
     ? [{ country_iso: targetIso.toUpperCase() }]
-    : listTrackedCountries().slice(0, 3);
+    : (staleSorted.length > 0 ? staleSorted : tracked).slice(0, 3);
 
   for (const c of countriesToRun) {
     console.log(`\n▶ Starting Daily Agent Pipeline for ${c.country_iso}...`);

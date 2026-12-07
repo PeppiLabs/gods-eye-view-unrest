@@ -424,7 +424,16 @@ export function listTrackedCountries() {
   const rows = db
     .prepare(
       `
-    SELECT * FROM country_daily_updates
+    SELECT *
+    FROM (
+      SELECT *,
+             ROW_NUMBER() OVER (
+               PARTITION BY UPPER(country_iso)
+               ORDER BY update_date DESC, updated_at DESC
+             ) AS rn
+      FROM country_daily_updates
+    )
+    WHERE rn = 1
     ORDER BY overall_threat_level DESC, active_conflict_count DESC, country_name ASC
   `,
     )
@@ -457,7 +466,7 @@ export function getCountryDossier(countryIso) {
       `
     SELECT * FROM country_daily_updates
     WHERE UPPER(country_iso) = ?
-    ORDER BY update_date DESC
+    ORDER BY update_date DESC, updated_at DESC
     LIMIT 1
   `,
     )

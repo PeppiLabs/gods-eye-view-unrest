@@ -95,7 +95,9 @@ export function conflictIntelligencePlugin() {
       try {
         const today = new Date().toISOString().slice(0, 10);
         const countries = listTrackedCountries();
-        const stale = countries.find((c) => c.update_date < today);
+        const stale = countries
+          .filter((c) => c.update_date < today)
+          .sort((a, b) => a.update_date.localeCompare(b.update_date))[0];
         if (!stale) return;
 
         const runId = `auto-${stale.country_iso.toLowerCase()}-${Date.now().toString(36)}`;
@@ -136,6 +138,9 @@ export function conflictIntelligencePlugin() {
           areasCount: result.dossier?.conflict_areas?.length || 0,
           boardCasesCount: result.newReviewCases?.length || 0,
         });
+        if (_agentRuntimeState.recentRuns.length > 20) {
+          _agentRuntimeState.recentRuns.length = 20;
+        }
       } catch {
         /* ignore transient scheduler error */
       } finally {
