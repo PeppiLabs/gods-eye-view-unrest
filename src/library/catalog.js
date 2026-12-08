@@ -31,6 +31,7 @@ import epcEnglandWales from './entries/epc-england-wales.json' with { type: 'jso
 import femaUsaStructures from './entries/fema-usa-structures.json' with { type: 'json' };
 import gbifOccurrenceDensity from './entries/gbif-occurrence-density.json' with { type: 'json' };
 import gdacsDisasterAlerts from './entries/gdacs-disaster-alerts.json' with { type: 'json' };
+import globalUnrest from './entries/global-unrest.json' with { type: 'json' };
 import grandForksNd from './entries/grand-forks-nd.json' with { type: 'json' };
 import gsiJapanMap from './entries/gsi-japan-map.json' with { type: 'json' };
 import gsiJapanPhoto from './entries/gsi-japan-photo.json' with { type: 'json' };
@@ -130,6 +131,7 @@ export const LIBRARY_MANIFESTS = Object.freeze([
   femaUsaStructures,
   gbifOccurrenceDensity,
   gdacsDisasterAlerts,
+  globalUnrest,
   grandForksNd,
   gsiJapanMap,
   gsiJapanPhoto,

@@ -1,0 +1,62 @@
+{
+  "id": "global-unrest",
+  "kind": "dataset",
+  "family": "events",
+  "title": "Global Unrest & Conflicts (Peppi Labs)",
+  "provider": "Peppi Labs",
+  "description": "Daily multi-agent OSINT snapshot of active armed conflicts, protests, insurgencies, political crises and border standoffs across 260 countries and territories, with geodesic footprint polygons.",
+  "icon": "⚑",
+  "maintainer": "github:waliceo",
+  "coverage": {
+    "global": true
+  },
+  "source": {
+    "format": "geojson",
+    "url": "https://peppilabs.github.io/global-conflict-feed/latest/conflicts.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxBytes": 8388608,
+    "maxFeatures": 2000
+  },
+  "display": {
+    "color": "#ff2442",
+    "label": "name",
+    "fields": [
+      "country_name",
+      "conflict_type_label",
+      "scale_label",
+      "estimated_impact"
+    ],
+    "rank": {
+      "field": "scale_level",
+      "order": "desc"
+    },
+    "colorBy": {
+      "field": "conflict_type",
+      "colors": {
+        "armed_conflict": "#ff2442",
+        "insurgency": "#ff6a00",
+        "protest": "#ffbf00",
+        "political_crisis": "#d946ef",
+        "border_tension": "#38bdf8"
+      },
+      "labels": {
+        "armed_conflict": "Armed Conflict / War",
+        "insurgency": "Insurgency / Militia",
+        "protest": "Protests & Civil Unrest",
+        "political_crisis": "Political Crisis",
+        "border_tension": "Border & Maritime Standoff"
+      }
+    }
+  },
+  "licence": {
+    "name": "MIT License",
+    "url": "https://github.com/PeppiLabs/global-conflict-feed/blob/main/LICENSE"
+  },
+  "attribution": {
+    "text": "Peppi Labs — Global Unrest Daily Verified OSINT Feed",
+    "url": "https://github.com/PeppiLabs/global-conflict-feed"
+  },
+  "status": "community",
+  "reviewed": "2026-12-08"
+}
